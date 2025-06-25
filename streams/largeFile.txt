@@ -1,0 +1,33 @@
+## Docker Image
+- Definition - It is a snapshot or blueprint of a complete environment for an application . it includes everything like what the application needs to run such as libraries , dependencies config etc. it encapsulate the applications & requirement together 
+- In order to create these images we have to create docker file
+- You can consider them as a **blueprint** of some already made containers
+- Consider docker images as a drawing or picture of your fav toy it contains the details of how your toy actually gonna look
+## Docker Containers 
+- A container is an actual running instance  of the env configured by the image .
+- When we run docker image it creates a live and running containers . this containers are isolated & light weight VM
+- The Big difference between containers and VM is that containers share the host operating system kernel (makes them more efficient and light-weight)
+-  Consider as a magical box that can hold your fav toy inside . when you had your image you can use this magical box to create an exact copy of your toy
+## Commands
+- docker build .
+- docker build -t express-server . => -t for tags 
+- docker run -it image-Id
+- docker rmi -f image-id => delete docker image
+- docker pull node 
+- docker image prune
+- docker run node 
+- docker run -it node => open in interactive mode 
+- docker run -it --rm node => --rm -> delete the container
+- docker ps => list all the containers
+- docker run --detach -it node => run docker in background 
+- docker attach containerId => bring it back 
+- docker kill node 
+- docker rm node 
+- docker run --detach -it --name custom-node node => gives a custom name
+- docker run -it node bash => open in bash shell 
+- docker inspect node
+- docker pause containerId
+- docker unpause containerId
+## Docker File
+## Docker bind mount
+- docker run -it --int -p 3000:3000 -v "$(pwd)":/app basic-server:latest => bind wih the local files if we change something local , reflect on the container 
